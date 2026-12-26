@@ -1,0 +1,70 @@
+{
+  "data": "SYNTHETIC; tiny; for pipeline validation only",
+  "codeswitch": {
+    "tfidf_logreg": {
+      "overall": {
+        "n": 24,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8414502164502164
+      },
+      "by_mix_type": {
+        "ar-en": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "arabizi-fr": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "darja-fr": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "codeswitch_n": 24,
+  "language_id_on_codeswitch": {
+    "detected_as_mixed": 0.5833333333333334,
+    "distribution": {
+      "darja": 2,
+      "ar": 3,
+      "mixed": 14,
+      "arabizi": 5
+    }
+  },
+  "leave_one_language_out_tfidf": {
+    "per_held_out_language": {
+      "ar": {
+        "n": 39,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.921955821955822
+      },
+      "arabizi": {
+        "n": 39,
+        "accuracy": 0.4358974358974359,
+        "macro_f1": 0.4314814814814814
+      },
+      "darja": {
+        "n": 39,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.9181818181818183
+      },
+      "en": {
+        "n": 39,
+        "accuracy": 0.41025641025641024,
+        "macro_f1": 0.37496947496947497
+      },
+      "fr": {
+        "n": 39,
+        "accuracy": 0.6153846153846154,
+        "macro_f1": 0.5772306397306398
+      }
+    },
+    "parity": {
+      "gap": 0.5128,
+      "worst_group": "en",
+      "best_group": "ar"
+    }
+  }
+}

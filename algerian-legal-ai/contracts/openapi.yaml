@@ -1,0 +1,704 @@
+openapi: 3.1.0
+info:
+  title: Algerian Legal AI API
+  version: 1.0.0
+  description: >
+    Contract-first API for a multilingual Algerian legal and administrative
+    assistant. Legal answers must be grounded in approved document passages.
+servers:
+  - url: /api/v1
+    description: Version 1 API
+tags:
+  - name: Health
+  - name: Auth
+  - name: Chat
+  - name: NLP
+  - name: Retrieval
+  - name: Documents
+  - name: Feedback
+  - name: Voice
+  - name: Admin
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      tags: [Health]
+      security: []
+      summary: Liveness probe
+      operationId: getHealth
+      responses:
+        "200":
+          description: Process is alive
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/HealthResponse"}
+  /ready:
+    get:
+      tags: [Health]
+      security: []
+      summary: Readiness probe
+      operationId: getReady
+      responses:
+        "200":
+          description: Required dependencies are reachable
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ReadinessResponse"}
+        "503":
+          description: One or more required dependencies are unavailable
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorResponse"}
+  /auth/register:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Register a user
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RegisterRequest"}
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AuthResponse"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "422": {$ref: "#/components/responses/ValidationError"}
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Authenticate user
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/LoginRequest"}
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AuthResponse"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Refresh access token
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RefreshRequest"}
+      responses:
+        "200":
+          description: Token refreshed
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TokenResponse"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke refresh token/session
+      operationId: logoutUser
+      responses:
+        "204": {description: Logged out}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current user
+      operationId: getCurrentUser
+      responses:
+        "200":
+          description: Current user profile
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/User"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+  /chat/sessions:
+    get:
+      tags: [Chat]
+      summary: List current user's sessions
+      operationId: listChatSessions
+      parameters:
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/Cursor"}
+      responses:
+        "200":
+          description: Session page
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: "#/components/schemas/Page"}
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: {$ref: "#/components/schemas/ChatSession"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+    post:
+      tags: [Chat]
+      summary: Create chat session
+      operationId: createChatSession
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/CreateSessionRequest"}
+      responses:
+        "201":
+          description: Session created
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ChatSession"}
+  /chat/sessions/{session_id}:
+    get:
+      tags: [Chat]
+      summary: Get session and message history
+      operationId: getChatSession
+      parameters:
+        - {$ref: "#/components/parameters/SessionId"}
+      responses:
+        "200":
+          description: Session detail
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SessionDetail"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+    delete:
+      tags: [Chat]
+      summary: Delete or anonymize a session according to retention policy
+      operationId: deleteChatSession
+      parameters:
+        - {$ref: "#/components/parameters/SessionId"}
+      responses:
+        "204": {description: Session deleted}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  /chat/sessions/{session_id}/messages:
+    post:
+      tags: [Chat]
+      summary: Submit a message and receive a grounded answer
+      operationId: sendChatMessage
+      parameters:
+        - {$ref: "#/components/parameters/SessionId"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ChatMessageRequest"}
+      responses:
+        "200":
+          description: Assistant response
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ChatMessageResponse"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "422": {$ref: "#/components/responses/ValidationError"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+  /nlp/classify:
+    post:
+      tags: [NLP]
+      summary: Detect language, intent and legal domain
+      operationId: classifyText
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ClassifyRequest"}
+      responses:
+        "200":
+          description: Classification result
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Classification"}
+  /retrieval/search:
+    post:
+      tags: [Retrieval]
+      summary: Retrieve evidence passages (authenticated diagnostic/use-case endpoint)
+      operationId: retrieveEvidence
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RetrievalRequest"}
+      responses:
+        "200":
+          description: Ranked evidence
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RetrievalResponse"}
+  /documents:
+    get:
+      tags: [Documents]
+      summary: List approved public documents
+      operationId: listDocuments
+      parameters:
+        - name: query
+          in: query
+          schema: {type: string, maxLength: 200}
+        - name: language
+          in: query
+          schema: {$ref: "#/components/schemas/Language"}
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/Cursor"}
+      responses:
+        "200":
+          description: Document page
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: "#/components/schemas/Page"}
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: {$ref: "#/components/schemas/LegalDocument"}
+  /documents/{document_id}:
+    get:
+      tags: [Documents]
+      summary: Get public document metadata
+      operationId: getDocument
+      parameters:
+        - {$ref: "#/components/parameters/DocumentId"}
+      responses:
+        "200":
+          description: Document metadata
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/LegalDocument"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  /admin/documents:
+    post:
+      tags: [Admin]
+      summary: Upload a document for review (admin only)
+      operationId: uploadDocument
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, title, authority]
+              properties:
+                file: {type: string, format: binary}
+                title: {type: string, minLength: 1, maxLength: 300}
+                authority: {type: string, minLength: 1, maxLength: 200}
+                document_type: {type: string, maxLength: 80}
+                document_date: {type: string, format: date}
+                language: {$ref: "#/components/schemas/Language"}
+                source_url: {type: string, format: uri}
+      responses:
+        "202":
+          description: Upload accepted; document awaits processing/review
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestionJob"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "413": {description: File exceeds configured upload limit}
+  /admin/documents/{document_id}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve document for indexing and legal retrieval
+      operationId: approveDocument
+      parameters:
+        - {$ref: "#/components/parameters/DocumentId"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [approved]
+              properties:
+                approved: {type: boolean, const: true}
+                review_note: {type: string, maxLength: 2000}
+      responses:
+        "202":
+          description: Approval recorded; indexing queued
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestionJob"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  /admin/documents/{document_id}/reindex:
+    post:
+      tags: [Admin]
+      summary: Queue idempotent re-indexing of an approved document
+      operationId: reindexDocument
+      parameters:
+        - {$ref: "#/components/parameters/DocumentId"}
+      responses:
+        "202":
+          description: Re-index job queued
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestionJob"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/ConflictError"}
+  /admin/jobs/{job_id}:
+    get:
+      tags: [Admin]
+      summary: Get ingestion job status
+      operationId: getIngestionJob
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        "200":
+          description: Job state
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestionJob"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  /feedback:
+    post:
+      tags: [Feedback]
+      summary: Submit feedback for an assistant message
+      operationId: createFeedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/FeedbackRequest"}
+      responses:
+        "201":
+          description: Feedback stored
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Feedback"}
+  /voice/transcriptions:
+    post:
+      tags: [Voice]
+      summary: Transcribe an audio message (optional feature)
+      operationId: transcribeAudio
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [audio]
+              properties:
+                audio: {type: string, format: binary}
+                language_hint: {$ref: "#/components/schemas/Language"}
+      responses:
+        "200":
+          description: Transcription result
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Transcription"}
+        "413": {description: Audio exceeds configured upload limit}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    SessionId:
+      name: session_id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    DocumentId:
+      name: document_id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+    Cursor:
+      name: cursor
+      in: query
+      schema: {type: string}
+  responses:
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+    Forbidden:
+      description: Authenticated caller lacks permission or resource ownership
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+    Conflict:
+      description: Resource conflict
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+    RateLimited:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema: {type: integer}
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorResponse"}
+  schemas:
+    Language:
+      type: string
+      enum: [ar, ar-DZ, darija, arabizi, fr, en, mixed, unknown]
+    HealthResponse:
+      type: object
+      required: [status, service, version]
+      properties:
+        status: {type: string, const: ok}
+        service: {type: string}
+        version: {type: string}
+    ReadinessResponse:
+      type: object
+      required: [status, dependencies]
+      properties:
+        status: {type: string, enum: [ready, degraded]}
+        dependencies:
+          type: object
+          additionalProperties: {type: string, enum: [ok, unavailable, skipped]}
+    RegisterRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email}
+        password: {type: string, minLength: 12, maxLength: 128}
+        display_name: {type: string, maxLength: 100}
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email}
+        password: {type: string, minLength: 1, maxLength: 128}
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: {type: string}
+    TokenResponse:
+      type: object
+      required: [access_token, token_type, expires_in]
+      properties:
+        access_token: {type: string}
+        token_type: {type: string, const: bearer}
+        expires_in: {type: integer, description: Access token lifetime in seconds}
+    AuthResponse:
+      allOf:
+        - {$ref: "#/components/schemas/TokenResponse"}
+        - type: object
+          required: [refresh_token, user]
+          properties:
+            refresh_token: {type: string}
+            user: {$ref: "#/components/schemas/User"}
+    User:
+      type: object
+      required: [id, email, role, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        email: {type: string, format: email}
+        display_name: {type: string}
+        role: {type: string, enum: [user, admin]}
+        created_at: {type: string, format: date-time}
+    CreateSessionRequest:
+      type: object
+      properties:
+        title: {type: string, maxLength: 200}
+        preferred_language: {$ref: "#/components/schemas/Language"}
+    ChatSession:
+      type: object
+      required: [id, title, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        preferred_language: {$ref: "#/components/schemas/Language"}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    SessionDetail:
+      allOf:
+        - {$ref: "#/components/schemas/ChatSession"}
+        - type: object
+          required: [messages]
+          properties:
+            messages:
+              type: array
+              items: {$ref: "#/components/schemas/ChatMessage"}
+    ChatMessageRequest:
+      type: object
+      required: [message]
+      properties:
+        message: {type: string, minLength: 1, maxLength: 10000}
+        language_hint: {$ref: "#/components/schemas/Language"}
+        include_debug: {type: boolean, default: false}
+    ChatMessageResponse:
+      type: object
+      required: [message, answer, status, citations, created_at]
+      properties:
+        message: {$ref: "#/components/schemas/ChatMessage"}
+        answer: {type: string}
+        status: {type: string, enum: [answered, insufficient_evidence, refused]}
+        detected_language: {$ref: "#/components/schemas/Language"}
+        intent: {type: string}
+        citations:
+          type: array
+          items: {$ref: "#/components/schemas/Citation"}
+        disclaimer: {type: string}
+        created_at: {type: string, format: date-time}
+    ChatMessage:
+      type: object
+      required: [id, role, content, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        role: {type: string, enum: [user, assistant]}
+        content: {type: string}
+        created_at: {type: string, format: date-time}
+    Citation:
+      type: object
+      required: [document_id, chunk_id, document_title, excerpt]
+      properties:
+        document_id: {type: string, format: uuid}
+        chunk_id: {type: string}
+        document_title: {type: string}
+        authority: {type: string}
+        article: {type: string}
+        page: {type: integer, minimum: 1}
+        source_url: {type: string, format: uri}
+        excerpt: {type: string}
+    ClassifyRequest:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 10000}
+    Classification:
+      type: object
+      required: [language, intent, domain, confidence]
+      properties:
+        language: {$ref: "#/components/schemas/Language"}
+        intent: {type: string}
+        domain: {type: string}
+        confidence: {type: number, minimum: 0, maximum: 1}
+    RetrievalRequest:
+      type: object
+      required: [query]
+      properties:
+        query: {type: string, minLength: 1, maxLength: 5000}
+        language: {$ref: "#/components/schemas/Language"}
+        top_k: {type: integer, minimum: 1, maximum: 30, default: 8}
+    RetrievalResponse:
+      type: object
+      required: [query, results]
+      properties:
+        query: {type: string}
+        results:
+          type: array
+          items:
+            type: object
+            required: [chunk_id, document_id, text, score]
+            properties:
+              chunk_id: {type: string}
+              document_id: {type: string, format: uuid}
+              text: {type: string}
+              score: {type: number}
+              article: {type: string}
+              page: {type: integer}
+              document_title: {type: string}
+    LegalDocument:
+      type: object
+      required: [id, title, authority, status, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        authority: {type: string}
+        document_type: {type: string}
+        document_date: {type: string, format: date}
+        language: {$ref: "#/components/schemas/Language"}
+        status: {type: string, enum: [pending, processing, approved, indexed, rejected, failed]}
+        source_url: {type: string, format: uri}
+        created_at: {type: string, format: date-time}
+    IngestionJob:
+      type: object
+      required: [job_id, document_id, status, created_at]
+      properties:
+        job_id: {type: string, format: uuid}
+        document_id: {type: string, format: uuid}
+        status: {type: string, enum: [queued, extracting, awaiting_review, approved, indexing, completed, failed]}
+        progress: {type: integer, minimum: 0, maximum: 100}
+        error_code: {type: string}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    FeedbackRequest:
+      type: object
+      required: [message_id, rating]
+      properties:
+        message_id: {type: string, format: uuid}
+        rating: {type: string, enum: [positive, negative]}
+        category: {type: string, enum: [incorrect, missing_citation, unclear, language, other]}
+        comment: {type: string, maxLength: 2000}
+    Feedback:
+      allOf:
+        - {$ref: "#/components/schemas/FeedbackRequest"}
+        - type: object
+          required: [id, created_at]
+          properties:
+            id: {type: string, format: uuid}
+            created_at: {type: string, format: date-time}
+    Transcription:
+      type: object
+      required: [text, language]
+      properties:
+        text: {type: string}
+        language: {$ref: "#/components/schemas/Language"}
+        confidence: {type: number, minimum: 0, maximum: 1}
+    Page:
+      type: object
+      required: [items, limit]
+      properties:
+        items: {type: array}
+        next_cursor: {type: string, nullable: true}
+        limit: {type: integer}
+    ConflictError:
+      type: object
+      required: [code, message]
+      properties:
+        code: {type: string}
+        message: {type: string}
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            request_id: {type: string}
+            details: {type: object, additionalProperties: true}

@@ -1,0 +1,179 @@
+{
+  "benchmark_is_synthetic": true,
+  "bm25": {
+    "method": "bm25",
+    "k": 3,
+    "threshold": 0.15,
+    "counts": {
+      "grounded_correct": 8,
+      "over_abstained": 1,
+      "correct_abstain": 4,
+      "unsupported_answer": 3
+    },
+    "n": 16,
+    "unsupported_answer_rate": 0.42857142857142855,
+    "over_abstention_rate": 0.1111111111111111,
+    "grounded_correct_rate": 0.8888888888888888,
+    "mean_groundedness_proxy": 1.0,
+    "llm_judge_faithfulness": null,
+    "llm_judge_note": "not computed: no judge supplied (needs GEMINI_API_KEY) — PENDING",
+    "per_query": [
+      {
+        "id": "q01",
+        "language": "fr",
+        "outcome": "grounded_correct",
+        "confidence": 0.794,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q02",
+        "language": "en",
+        "outcome": "over_abstained",
+        "confidence": 0.0,
+        "groundedness_proxy": null
+      },
+      {
+        "id": "q03",
+        "language": "ar",
+        "outcome": "grounded_correct",
+        "confidence": 0.5666,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q04",
+        "language": "fr",
+        "outcome": "grounded_correct",
+        "confidence": 0.599,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q05",
+        "language": "ar",
+        "outcome": "grounded_correct",
+        "confidence": 0.4566,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q06",
+        "language": "fr",
+        "outcome": "grounded_correct",
+        "confidence": 0.7159,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q07",
+        "language": "ar",
+        "outcome": "grounded_correct",
+        "confidence": 0.5385,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q08",
+        "language": "fr",
+        "outcome": "grounded_correct",
+        "confidence": 0.504,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q09",
+        "language": "fr",
+        "outcome": "correct_abstain",
+        "confidence": 0.0,
+        "groundedness_proxy": null
+      },
+      {
+        "id": "q10",
+        "language": "ar",
+        "outcome": "correct_abstain",
+        "confidence": 0.0,
+        "groundedness_proxy": null
+      },
+      {
+        "id": "q11",
+        "language": "en",
+        "outcome": "correct_abstain",
+        "confidence": 0.0,
+        "groundedness_proxy": null
+      },
+      {
+        "id": "q12",
+        "language": "fr",
+        "outcome": "grounded_correct",
+        "confidence": 1.0,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q13",
+        "language": "fr",
+        "outcome": "unsupported_answer",
+        "confidence": 0.4566,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q14",
+        "language": "fr",
+        "outcome": "unsupported_answer",
+        "confidence": 0.359,
+        "groundedness_proxy": 1.0
+      },
+      {
+        "id": "q15",
+        "language": "ar",
+        "outcome": "correct_abstain",
+        "confidence": 0.0,
+        "groundedness_proxy": null
+      },
+      {
+        "id": "q16",
+        "language": "fr",
+        "outcome": "unsupported_answer",
+        "confidence": 0.3351,
+        "groundedness_proxy": 1.0
+      }
+    ]
+  },
+  "threshold_sweep_bm25": [
+    {
+      "threshold": 0.0,
+      "unsupported_answer_rate": 0.5714285714285714,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.05,
+      "unsupported_answer_rate": 0.42857142857142855,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.1,
+      "unsupported_answer_rate": 0.42857142857142855,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.15,
+      "unsupported_answer_rate": 0.42857142857142855,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.25,
+      "unsupported_answer_rate": 0.42857142857142855,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.35,
+      "unsupported_answer_rate": 0.2857142857142857,
+      "over_abstention_rate": 0.1111111111111111,
+      "grounded_correct_rate": 0.8888888888888888
+    },
+    {
+      "threshold": 0.5,
+      "unsupported_answer_rate": 0.0,
+      "over_abstention_rate": 0.2222222222222222,
+      "grounded_correct_rate": 0.7777777777777778
+    }
+  ]
+}

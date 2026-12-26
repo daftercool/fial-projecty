@@ -1,0 +1,54 @@
+{
+  "safety_filter": {
+    "n": 16,
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 8,
+    "block_recall": 1.0,
+    "block_precision": 1.0,
+    "note": "tiny hand-written probe set; the first version produced a false positive that was fixed — expect more on real traffic"
+  },
+  "language_fairness": {
+    "model": "tfidf_logreg",
+    "per_language": {
+      "ar": {
+        "n": 6,
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.3333333333333333,
+        "low_sample_warning": false
+      },
+      "arabizi": {
+        "n": 6,
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.19444444444444442,
+        "low_sample_warning": false
+      },
+      "darja": {
+        "n": 6,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.16666666666666666,
+        "low_sample_warning": false
+      },
+      "en": {
+        "n": 6,
+        "accuracy": 0.5,
+        "macro_f1": 0.38888888888888884,
+        "low_sample_warning": false
+      },
+      "fr": {
+        "n": 6,
+        "accuracy": 0.5,
+        "macro_f1": 0.4444444444444444,
+        "low_sample_warning": false
+      }
+    },
+    "parity_gap_accuracy": {
+      "gap": 0.3333,
+      "worst_group": "darja",
+      "best_group": "en"
+    },
+    "cross_lingual_consistency": 0.0,
+    "note": "gap = best-minus-worst language accuracy; consistency = share of translation families given one label in all 5 languages"
+  }
+}

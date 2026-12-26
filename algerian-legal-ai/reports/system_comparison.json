@@ -1,0 +1,57 @@
+{
+  "1. TF-IDF baseline (intent)": {
+    "status": "MEASURED",
+    "data": "synthetic starter test split (n=30)",
+    "accuracy": 0.36666666666666664,
+    "macro_f1": 0.34269619269619267
+  },
+  "1b. Large model, prompting only (Gemini few-shot)": {
+    "status": "PENDING",
+    "reason": "GEMINI_API_KEY not set (and network access to the Gemini API required)"
+  },
+  "1c. Fine-tuned encoder (full vs LoRA)": {
+    "status": "PENDING",
+    "reason": "OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+  },
+  "2. Base pretrained model": {
+    "status": "PENDING",
+    "reason": "model weights not in local cache (huggingface.co unreachable from this environment)"
+  },
+  "3. Fine-tuned model": {
+    "status": "PENDING",
+    "reason": "no trained adapter found at models/lora_run1/final; run `python -m legalai.training.train_sft --config configs/lora.yaml` on a GPU after building data/processed/sft_*.jsonl"
+  },
+  "RAG retrieval only (BM25 + extractive answers, no LLM)": {
+    "status": "MEASURED",
+    "data": "synthetic fixture corpus + 16 synthetic queries (NOT real legislation)",
+    "recall@3": 0.8888888888888888,
+    "mrr": 0.8888888888888888,
+    "citation_precision": 0.42105263157894735,
+    "groundedness_proxy": 1.0,
+    "abstention": {
+      "n_answerable": 9,
+      "n_unanswerable": 7,
+      "abstention_precision": 0.8,
+      "abstention_recall": 0.5714285714285714,
+      "over_abstention_rate": 0.1111111111111111,
+      "unsupported_answer_rate": 0.42857142857142855
+    },
+    "faithfulness": null
+  },
+  "4. Base model + RAG": {
+    "status": "PENDING",
+    "reason": "needs base model weights (see 2); retrieval half is measured above"
+  },
+  "5. Fine-tuned model + RAG": {
+    "status": "PENDING",
+    "reason": "needs fine-tuned adapter (see 3)"
+  },
+  "6. Fine-tuned model + RAG + Gemini": {
+    "status": "PENDING",
+    "reason": "needs fine-tuned adapter (see 3) AND GEMINI_API_KEY AND network access to generativelanguage.googleapis.com"
+  },
+  "Dense / hybrid retrieval": {
+    "status": "PENDING",
+    "reason": "needs multilingual encoder weights; run scripts/ingest_and_eval_rag.py --dense"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "bm25/legal-chunking": {
+    "method": "bm25",
+    "k": 3,
+    "n_queries": 16,
+    "recall@3": 0.8888888888888888,
+    "recall@1": 0.8888888888888888,
+    "mrr": 0.8888888888888888,
+    "citation_precision": 0.42105263157894735,
+    "abstention": {
+      "n_answerable": 9,
+      "n_unanswerable": 7,
+      "abstention_precision": 0.8,
+      "abstention_recall": 0.5714285714285714,
+      "over_abstention_rate": 0.1111111111111111,
+      "unsupported_answer_rate": 0.42857142857142855
+    },
+    "by_language": {
+      "fr": {
+        "n": 9,
+        "hit@k_answerable": 1.0,
+        "abstain_rate": 0.1111111111111111
+      },
+      "en": {
+        "n": 2,
+        "hit@k_answerable": 0.0,
+        "abstain_rate": 1.0
+      },
+      "ar": {
+        "n": 5,
+        "hit@k_answerable": 1.0,
+        "abstain_rate": 0.4
+      }
+    },
+    "generation_vs_reference": {
+      "n": 8,
+      "rougeL": 0.6218817374319211,
+      "chrF": 0.8007812742409111,
+      "token_f1": 0.6218817374319211,
+      "note": "extractive answers copy source sentences, so overlap metrics are inflated; they cannot measure faithfulness or fluency of a generative model"
+    },
+    "groundedness_proxy": 1.0,
+    "faithfulness": null,
+    "faithfulness_note": "not computed: no faithfulness_fn supplied (pending)",
+    "latency": {
+      "mean_ms": 0.38937887499201906,
+      "p50_ms": 0.40701500000750457,
+      "p95_ms": 0.7154592499603041,
+      "n": 16
+    },
+    "peak_rss_mb": 185.6,
+    "benchmark_is_synthetic": true
+  },
+  "bm25/fixed-chunking": {
+    "method": "bm25",
+    "k": 3,
+    "n_queries": 16,
+    "recall@3": 0.8888888888888888,
+    "recall@1": 0.8888888888888888,
+    "mrr": 0.8888888888888888,
+    "citation_precision": 0.5,
+    "abstention": {
+      "n_answerable": 9,
+      "n_unanswerable": 7,
+      "abstention_precision": 0.8,
+      "abstention_recall": 0.5714285714285714,
+      "over_abstention_rate": 0.1111111111111111,
+      "unsupported_answer_rate": 0.42857142857142855
+    },
+    "by_language": {
+      "fr": {
+        "n": 9,
+        "hit@k_answerable": 1.0,
+        "abstain_rate": 0.1111111111111111
+      },
+      "en": {
+        "n": 2,
+        "hit@k_answerable": 0.0,
+        "abstain_rate": 1.0
+      },
+      "ar": {
+        "n": 5,
+        "hit@k_answerable": 1.0,
+        "abstain_rate": 0.4
+      }
+    },
+    "generation_vs_reference": {
+      "n": 8,
+      "rougeL": 0.5943922636918522,
+      "chrF": 0.783374106238457,
+      "token_f1": 0.5943922636918522,
+      "note": "extractive answers copy source sentences, so overlap metrics are inflated; they cannot measure faithfulness or fluency of a generative model"
+    },
+    "groundedness_proxy": 1.0,
+    "faithfulness": null,
+    "faithfulness_note": "not computed: no faithfulness_fn supplied (pending)",
+    "latency": {
+      "mean_ms": 0.45001762496355013,
+      "p50_ms": 0.505797999949209,
+      "p95_ms": 0.7208077499285537,
+      "n": 16
+    },
+    "peak_rss_mb": 185.6,
+    "benchmark_is_synthetic": true
+  },
+  "dense": {
+    "status": "PENDING: run with --dense (needs HF model download)"
+  },
+  "hybrid": {
+    "status": "PENDING: run with --dense (needs HF model download)"
+  }
+}

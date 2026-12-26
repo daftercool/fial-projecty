@@ -1,0 +1,37 @@
+Metadata-Version: 2.4
+Name: algerian-legal-ai
+Version: 0.1.0
+Summary: Multilingual (Arabic/Darja/Arabizi/French/English) legal AI: NLP baselines, RAG, LoRA prep, evaluation, API
+Requires-Python: >=3.10
+Requires-Dist: pydantic>=2.5
+Requires-Dist: pydantic-settings>=2.1
+Requires-Dist: scikit-learn>=1.3
+Requires-Dist: numpy>=1.26
+Requires-Dist: joblib>=1.3
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: rank-bm25>=0.2.2
+Requires-Dist: pymupdf>=1.24
+Requires-Dist: python-docx>=1.1
+Requires-Dist: fastapi>=0.110
+Requires-Dist: uvicorn>=0.27
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: httpx>=0.27
+Provides-Extra: dense
+Requires-Dist: torch>=2.2; extra == "dense"
+Requires-Dist: transformers>=4.41; extra == "dense"
+Requires-Dist: sentence-transformers>=3.0; extra == "dense"
+Provides-Extra: qdrant
+Requires-Dist: qdrant-client>=1.9; extra == "qdrant"
+Provides-Extra: gemini
+Requires-Dist: google-genai>=0.3; extra == "gemini"
+Provides-Extra: train
+Requires-Dist: torch>=2.2; extra == "train"
+Requires-Dist: transformers>=4.41; extra == "train"
+Requires-Dist: peft>=0.11; extra == "train"
+Requires-Dist: trl>=0.9; extra == "train"
+Requires-Dist: datasets>=2.19; extra == "train"
+Requires-Dist: accelerate>=0.30; extra == "train"
+Requires-Dist: mlflow>=2.12; extra == "train"
+Requires-Dist: bitsandbytes>=0.43; platform_system == "Linux" and extra == "train"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

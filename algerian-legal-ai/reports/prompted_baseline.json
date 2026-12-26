@@ -1,0 +1,4 @@
+{
+  "status": "PENDING",
+  "reason": "GEMINI_API_KEY not set (and network access to the Gemini API required)"
+}
