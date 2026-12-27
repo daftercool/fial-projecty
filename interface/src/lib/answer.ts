@@ -1,6 +1,6 @@
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { conversations, messages } from "@/db/schema";
+import { conversations, documents, messages, passages } from "@/db/schema";
 import { ensureCorpus } from "@/lib/corpus";
 import { askGeminiForJson, geminiEnabled, streamGemini } from "@/lib/llm/gemini";
 import { buildExcerpt, hasFigure } from "@/lib/search/excerpt";
@@ -10,6 +10,7 @@ import { chooseSide, retrieve, type Hit } from "@/lib/search/retrieve";
 import { suggestTopics } from "@/lib/search/suggest";
 import { relatedTopics } from "@/lib/search/topics";
 import { englishSummary } from "@/lib/summaries";
+import { queryLegalAI } from "@/lib/legalai-client";
 import type { AskEvent, ChatMessage, Citation, Lang, Locale, QuestionLanguage } from "@/lib/types";
 
 export interface AskInput {
@@ -260,6 +261,11 @@ export async function ask(input: AskInput, emit: (event: AskEvent) => void = () 
 
   await db.insert(messages).values({ conversationId: conversation.id, role: "user", content: input.question, language });
 
+  if (process.env.LEGALAI_API_URL && !input.documentIds?.length) {
+    const result = await askFastApi(input.question, input.visitorId, language, analysis, conversation, emit);
+    return { ...result, conversationId: conversation.id };
+  }
+
   const scoped = Boolean(input.documentIds?.length);
   const near = await nearestTopics(input.question, 8);
   let hits: Hit[];
@@ -344,6 +350,55 @@ export async function ask(input: AskInput, emit: (event: AskEvent) => void = () 
   const message = toChatMessage(saved);
   emit({ type: "done", message });
   return { ...message, conversationId: conversation.id };
+}
+
+async function askFastApi(
+  question: string,
+  visitorId: string,
+  language: QuestionLanguage,
+  analysis: Analysis,
+  conversation: { id: string; title: string; previous: string | null },
+  emit: (event: AskEvent) => void,
+): Promise<ChatMessage> {
+  const payload = await queryLegalAI(question);
+
+  const citations: Citation[] = [];
+  for (const [index, source] of payload.citations.entries()) {
+    const split = source.chunk_id.lastIndexOf(":");
+    if (split < 0) throw new Error(`Backend citation has invalid passage identity: ${source.chunk_id}`);
+    const documentId = source.chunk_id.slice(0, split);
+    const passageId = Number(source.chunk_id.slice(split + 1));
+    const [row] = await db
+      .select({ document: documents, passage: passages })
+      .from(passages)
+      .innerJoin(documents, eq(passages.documentId, documents.id))
+      .where(and(eq(documents.id, documentId), eq(passages.id, passageId), or(isNull(documents.ownerId), eq(documents.ownerId, visitorId))));
+    if (!row) throw new Error(`Backend citation does not map to a visible PostgreSQL passage (${source.chunk_id}).`);
+    const p = row.passage;
+    const d = row.document;
+    const excerpt = buildExcerpt(p.content, p.lang, analysis.units, 1100);
+    citations.push({
+      title: d.title[LOCALE_OF[language]], article_number: p.articleNumber, snippet: excerpt.snippet,
+      n: index + 1, passage_id: p.id, document_id: d.id, document_slug: d.slug, document_kind: d.kind,
+      color: d.color, document_title: d.title, cite: d.cite, label: p.label, article_key: p.articleKey,
+      lang: p.lang, heading: p.heading, text: excerpt.text, highlights: excerpt.highlights,
+      cut_start: excerpt.cutStart, cut_end: excerpt.cutEnd, page: p.page, status: p.status,
+      stale_since: p.staleSince, amended_by: p.amendedBy, as_of: d.asOf, other_lang: null,
+      summary_en: englishSummary(d.slug, p.articleKey), score: source.score,
+    });
+  }
+  const abstained = payload.abstained;
+  const engine: ChatMessage["engine"] = payload.generator === "gemini" ? "gemini" : "quotes";
+  const [saved] = await db.insert(messages).values({
+    conversationId: conversation.id, role: "assistant", content: payload.answer, language,
+    abstained, engine, citations, related: [], caveat: null,
+  }).returning();
+  await db.update(conversations).set({ updatedAt: sql`now()` }).where(eq(conversations.id, conversation.id));
+  const message = toChatMessage(saved);
+  emit({ type: "sources", citations });
+  emit({ type: "delta", text: message.content });
+  emit({ type: "done", message });
+  return message;
 }
 
 export function toChatMessage(row: typeof messages.$inferSelect): ChatMessage {

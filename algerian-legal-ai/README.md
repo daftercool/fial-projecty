@@ -10,18 +10,18 @@ an evaluation framework and a FastAPI service. **Not legal advice.**
 > their metrics validate pipeline behavior only, not legal performance. See `docs/DATA_CORPUS_REPORT.md`,
 > `docs/PROJECT_AUDIT.md`, and `docs/EXPERIMENTS.md`.
 
-## Blueprint (target backend)
-The contract-first production blueprint lives in `contracts/openapi.yaml`, `docs/{backend-architecture,data-model,ingestion-and-indexing,security-and-privacy,team-work-plan}.md`, `docs/blueprint/BLUEPRINT_README.md` and `docker-compose.yml` (PostgreSQL + Qdrant). **The current code is the research prototype and does not yet implement that contract**: see `docs/blueprint/ALIGNMENT.md` for the gap list and integration path.
+## Active application
+`interface/` is the primary Arena Next.js application. It owns document upload, extraction, chunking, PostgreSQL writes, and conversation persistence. `src/legalai/` is the FastAPI NLP/RAG service; it reads the shared PostgreSQL passage corpus and builds a rebuildable Qdrant vector index. Arena chat uses the FastAPI RAG endpoint for global legal questions and retains its existing local path for document-scoped/private uploads. See [the architecture audit](docs/ARCHITECTURE_AUDIT.md) and [local development guide](docs/DEVELOPMENT.md).
 
 ## Install
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt                 # core: CPU only, enough for tests/baseline/BM25-RAG/API
-pip install -r requirements-optional.txt        # dense embeddings, Qdrant, Gemini, PEFT/TRL/MLflow (torch is large)
-cp .env.example .env                            # add GEMINI_API_KEY etc. if you have them
-docker compose up -d qdrant                     # optional persistent Qdrant service on localhost:8001
+python -m venv .venv
+python -m pip install -e ".[dev,dense,qdrant,gemini]"
+copy .env.example .env
+cd interface
+npm ci
 ```
-Tested versions: `docs/TESTED_VERSIONS.txt` (Python 3.13).
+Use the same `DATABASE_URL` in root `.env` and `interface/.env.local`. PostgreSQL is required. Qdrant can use persistent local storage, so Docker is optional.
 
 ## Commands
 | Task | Command | Needs |
@@ -44,25 +44,16 @@ Tested versions: `docs/TESTED_VERSIONS.txt` (Python 3.13).
 | SFT data (document-level split) | `python scripts/build_sft_data.py --source teacher\|template` | — |
 | Training dry run (hardware check) | `python -m legalai.training.train_sft --config configs/lora.yaml --dry-run` | torch |
 | LoRA / QLoRA / full FT | same with `configs/{lora,qlora,full_ft}.yaml` | GPU (QLoRA/full: CUDA required; gated) |
-| API | `uvicorn legalai.api.app:app_factory --factory --port 8000` (docs at `/docs`) | core |
+| API | `python -m uvicorn legalai.api.app:app_factory --factory --host 127.0.0.1 --port 8000` (docs at `/docs`) | from root with `PYTHONPATH=src` |
 | MLflow UI | `mlflow ui --backend-store-uri sqlite:///mlflow.db` | mlflow |
 
-## Demo web app (React)
-`uvicorn legalai.api.app:app_factory --factory --port 8000`, then open <http://localhost:8000/> (redirects to `/demo/`).
-No Node or build step: React 18 and htm are vendored in `web/vendor/`. Click **Load synthetic demo documents**, then ask
-questions (try French, Arabic, or an off-topic one to see abstention). Shows citations, language, intent, evidence score, RAG/Gemini toggles.
-The **Experiments** tab shows every result as MEASURED or PENDING (from `/reports`), including full-vs-LoRA, retrieval, hallucination sweep, per-language and code-switching accuracy, fairness and safety. The assistant tab has a retrieval-method selector, safety refusals, PII warnings on upload and code-switched example questions.
-Source: `web/index.html`, `web/app.js`, `web/styles.css`.
-
-## Integrated Next.js interface
-
-The new interface is integrated under `frontend/`. It is a separate Next.js full-stack app with its own UI, API routes, curated JSON corpus and PostgreSQL persistence. Run PostgreSQL with `docker compose up -d postgres`, copy `frontend/.env.local.example` to `frontend/.env.local`, then from `frontend/` run `npm install` and `npm run dev`. Open <http://localhost:3000/>. The FastAPI research API remains available on port 8000; the Next.js app currently uses its own `/api/*` routes rather than calling FastAPI. Node.js/npm are required and were not available in the current environment, so installation/build has not been verified here.
+## Start the application
+From the repository root, start FastAPI with `$env:PYTHONPATH='src'; .venv\Scripts\python -m uvicorn legalai.api.app:app_factory --factory --host 127.0.0.1 --port 8000` (PowerShell). In a second terminal, run `cd interface; npm run dev`. Open <http://localhost:3000/>. See `docs/DEVELOPMENT.md` for configuration and checks.
 
 ## API
 `GET /health` · `POST /chat` · `POST /rag/query` · `POST /documents/upload` · `POST /documents/process` ·
-`POST /nlp/detect-language` · `POST /nlp/classify-intent`. RAG and Gemini are independent switches
-(`ENABLE_RAG`, `ENABLE_GEMINI`, per-request `use_rag` / `use_gemini`). Gemini failure falls back to extractive answers.
-Typical flow: upload → `/documents/process` (`is_synthetic` flag!) → `/rag/query`.
+`POST /nlp/detect-language` · `POST /nlp/classify-intent`. The unversioned `/documents/upload` and `/documents/process` routes belong only to the legacy research demo and write local JSONL, not Arena shared PostgreSQL. RAG and Gemini are independent switches
+(`ENABLE_RAG`, `ENABLE_GEMINI`, per-request `use_rag` / `use_gemini`). A requested Gemini call that fails returns an explicit error; it is not reported as a successful extractive answer. Arena owns ingestion and persists documents/passages to PostgreSQL; FastAPI reads them for retrieval.
 
 ## Layout
 `src/legalai/` — `nlp/` (normalization, language ID, classifiers) · `data/` (extraction, article parsing, JSONL, splits) ·
@@ -70,14 +61,14 @@ Typical flow: upload → `/documents/process` (`is_synthetic` flag!) → `/rag/q
 `training/` (hardware gate, formatter, TRL/PEFT trainer) · `evaluation/` (metrics, intent + RAG eval) · `api/`.
 `configs/` training YAMLs · `data/benchmarks/templates/` per-language benchmark templates · `docs/ANNOTATION_GUIDELINES.md`.
 
-## What works where
-- **No external services:** everything except the items below (BM25 RAG, extractive answers, abstention, TF-IDF, API, tests).
-- **Needs HuggingFace access (blocked in the dev sandbox):** embedding baseline, dense/hybrid retrieval with real encoders, reranker, base-LLM generation.
-- **Needs Gemini credentials + network:** teacher data, LLM-judge faithfulness, Gemini answer generation.
-- **Needs a GPU:** meaningful LoRA, all QLoRA (bitsandbytes), full fine-tuning. `train_sft.py` refuses infeasible requests.
+## Integration status
+- PostgreSQL-backed passage retrieval, Arena chat calls, multilingual embeddings, local persistent Qdrant, and cross-encoder reranking have been exercised locally.
+- XLM-RoBERTa LoRA intent training ran on the bundled synthetic labels, but measured macro-F1 was 0.048 on its tiny synthetic test split. Treat it as an experiment, not a useful classifier.
+- Gemini is implemented but not configured locally. A key previously shared in chat should be rotated before use; keep the replacement only in ignored local environment files.
+- Legal corpus provenance and accuracy remain unverified; synthetic metrics do not establish legal performance. The backend has no authentication and is intended for local development.
 
 ## Known limitations
-See `IMPLEMENTATION_STATUS.md` and `docs/REMAINING_TASKS.md` (no OCR; heuristic language ID; no extracted/verified legal corpus; no live Gemini result; pretrained Transformer comparison pending; prototype API has no authentication or approval gate).
+The source corpus provenance and legal accuracy are not independently verified. Language detection is heuristic. The synthetic XLM-R intent experiment measured macro-F1 0.048. Gemini requires a rotated, valid local key and has not been live-tested. FastAPI is unauthenticated and intended for localhost only.
 
 ## Project reports
 
@@ -92,6 +83,7 @@ See `IMPLEMENTATION_STATUS.md` and `docs/REMAINING_TASKS.md` (no OCR; heuristic 
 - [Presentation brief](docs/PRESENTATION_BRIEF.md)
 - [Remaining tasks](docs/REMAINING_TASKS.md)
 
-## Current validation boundary
+## Current validation
 
-The current workspace could not launch the Windows `python.exe` or `py.exe` executable, so tests and PDF extraction were not run during this audit. `IMPLEMENTATION_STATUS.md` records an earlier run; that historical result is not a current verification. The app is a research prototype and does not implement the separate production blueprint in `contracts/openapi.yaml`.
+See [local development](docs/DEVELOPMENT.md) for the latest verified commands and limitations. The API contract currently in use is [documented here](docs/API_CONTRACT.md).
+Integration checks and measured limitations are recorded in [the integration evaluation](docs/INTEGRATION_EVALUATION.md).

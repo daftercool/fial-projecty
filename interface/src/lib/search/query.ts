@@ -27,6 +27,7 @@ export interface Unit {
 }
 
 export interface Analysis {
+  question: string;
   language: QuestionLanguage;
   units: Unit[];
   topics: string[];
@@ -381,6 +382,7 @@ export function analyzeQuestion(question: string, fallback: QuestionLanguage = "
   }
 
   return {
+    question,
     language,
     units: units.slice(0, 16),
     topics: units.filter((unit) => unit.kind === "topic").map((unit) => unit.id),

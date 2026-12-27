@@ -116,7 +116,7 @@ class ClassifyIntentResponse(BaseModel):
 class RAGQueryRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
     top_k: int = Field(default=5, ge=1, le=20)
-    method: str = Field(default="hybrid", pattern="^(bm25|dense|hybrid)$")
+    method: str = Field(default="bm25", pattern="^(bm25|dense|hybrid|rerank)$")
     use_gemini: Optional[bool] = None
 
 
@@ -131,9 +131,21 @@ class RAGQueryResponse(BaseModel):
     latency_ms: float
 
 
+class RetrievalRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
+    top_k: int = Field(default=8, ge=1, le=50)
+    method: str = Field(default="bm25", pattern="^(bm25|dense|hybrid|rerank)$")
+
+
+class RetrievalHit(BaseModel):
+    chunk: Chunk
+    score: float
+    method: str
+
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
-    method: str = Field(default="hybrid", pattern="^(bm25|dense|hybrid)$")
+    method: str = Field(default="bm25", pattern="^(bm25|dense|hybrid|rerank)$")
     use_rag: Optional[bool] = None
     use_gemini: Optional[bool] = None
     top_k: int = Field(default=5, ge=1, le=20)
@@ -179,3 +191,8 @@ class HealthResponse(BaseModel):
     intent_model_loaded: bool
     intent_model_name: Optional[str] = None
     safety_filter: bool = True
+    index_source: str = "jsonl"
+    database_connected: bool = False
+    embedding_enabled: bool = False
+    reranker_enabled: bool = False
+    qdrant_enabled: bool = False

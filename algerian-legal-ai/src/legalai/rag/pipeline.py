@@ -8,6 +8,7 @@ from typing import Callable, Optional, Sequence
 
 from ..data.extraction import process_file
 from ..data.jsonl import load_jsonl, write_jsonl
+from ..exceptions import RetrievalError
 from ..logging_utils import get_logger
 from ..nlp.normalize import detect_language
 from ..schemas import Chunk, Citation, ExtractedDocument, Language, RAGQueryResponse, RetrievedChunk
@@ -141,19 +142,24 @@ class RAGPipeline:
     def retriever(self, method: str):
         if self.bm25 is None:
             self.build_index()
-        if method == "bm25" or (method in ("dense", "hybrid") and self.dense is None):
-            if method != "bm25":
-                log.warning("No dense encoder configured; falling back to BM25 for method=%s", method)
+        if method == "bm25":
             return self.bm25
+        if method in ("dense", "hybrid", "rerank") and self.dense is None:
+            raise RetrievalError(f"{method} retrieval is unavailable: dense embeddings are not configured.")
+        if method == "rerank" and self.reranker is None:
+            raise RetrievalError("Reranking is unavailable: no cross-encoder is configured.")
         if method == "dense":
             return self.dense
         return HybridRetriever(self.bm25, self.dense, mode=self.fusion)
 
     def retrieve(self, query: str, k: int = 5, method: str = "hybrid") -> list[RetrievedChunk]:
-        r = self.retriever(method)
+        rerank = method == "rerank"
+        if rerank and self.reranker is None:
+            raise RetrievalError("Reranking is unavailable: no cross-encoder is configured.")
+        r = self.retriever("hybrid" if rerank else method)
         pool = k * 4 if self.reranker else k
         res = r.search(query, pool)
-        if self.reranker and res:
+        if rerank or (self.reranker and res):
             res = self.reranker.rerank(query, res, k)
         return res[:k]
 

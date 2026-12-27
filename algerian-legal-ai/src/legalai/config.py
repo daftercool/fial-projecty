@@ -14,14 +14,18 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.0-flash"
+    database_url: str = ""
     qdrant_url: str = ""
     qdrant_api_key: str = ""
     qdrant_collection: str = "algerian_legal"
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     reranker_model: str = ""
-    base_llm: str = "Qwen/Qwen2.5-0.5B-Instruct"
     enable_rag: bool = True
     enable_gemini: bool = False
+    enable_dense: bool = False
+    enable_reranker: bool = False
+    qdrant_path: str = "data/qdrant"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     abstain_threshold: float = 0.15
     data_dir: str = "data"
     models_dir: str = "models"

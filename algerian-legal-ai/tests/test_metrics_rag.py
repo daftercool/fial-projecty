@@ -94,8 +94,10 @@ def test_empty_index_abstains():
     assert p.answer("anything at all", method="bm25").abstained
 
 
-def test_missing_encoder_falls_back_to_bm25(pipe):
-    assert pipe.retrieve("durée maximale location", 1, "hybrid")[0].method == "bm25"
+def test_missing_encoder_reports_hybrid_unavailable(pipe):
+    from legalai.exceptions import RetrievalError
+    with pytest.raises(RetrievalError, match="dense embeddings are not configured"):
+        pipe.retrieve("duration max location", 1, "hybrid")
 
 
 def test_dense_hybrid_and_qdrant_memory_with_fake_encoder(corpus_dir, fake_encoder):

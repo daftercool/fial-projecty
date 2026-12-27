@@ -9,22 +9,23 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from ..config import PROJECT_ROOT, Settings, get_settings
-from ..exceptions import ExtractionError, GeminiError, LegalAIError, ModelNotTrainedError, PrivacyError
+from ..exceptions import ExtractionError, GeminiError, LegalAIError, ModelNotTrainedError, PrivacyError, RetrievalError
 from ..gemini.generator import GeminiGenerator
 from ..gemini.service import GeminiService, find_pii
 from ..logging_utils import get_logger
-from ..nlp.classifiers import TfidfIntentClassifier
+from ..nlp.classifiers import SentenceEncoder, TfidfIntentClassifier
 from ..nlp.normalize import detect_language
 from ..rag.pipeline import ABSTAIN_MESSAGES, RAGPipeline
 from ..safety import check_request
 from ..schemas import (ChatRequest, ChatResponse, ClassifyIntentRequest, ClassifyIntentResponse,
                        DetectLanguageRequest, DetectLanguageResponse, HealthResponse, Intent, Language,
                        ProcessDocumentsRequest, ProcessDocumentsResponse, RAGQueryRequest, RAGQueryResponse,
-                       UploadResponse)
+                       UploadResponse, RetrievalRequest, RetrievalHit)
 
 log = get_logger(__name__)
 ALLOWED_EXT = {".pdf", ".docx", ".txt", ".md"}
@@ -53,13 +54,35 @@ class AppState:
     intent_model: Optional[object] = None  # any IntentModel (TF-IDF baseline or fine-tuned encoder)
     pipeline: RAGPipeline = field(default_factory=RAGPipeline)
     gemini: GeminiService = field(default_factory=GeminiService)
+    index_source: str = "empty"
+    database_connected: bool = False
+    qdrant_enabled: bool = False
 
 
 def default_state() -> AppState:
     s = get_settings()
+    store = None
+    encoder = None
+    reranker = None
+    if s.enable_dense:
+        encoder = SentenceEncoder(s.embedding_model)
+        if not s.qdrant_url:
+            from ..rag.retrievers import QdrantStore
+            model = encoder._load()
+            store = QdrantStore(s.qdrant_collection, model.get_sentence_embedding_dimension(), path=s.qdrant_path if Path(s.qdrant_path).is_absolute() else str(PROJECT_ROOT / s.qdrant_path))
+        else:
+            from ..rag.retrievers import QdrantStore
+            model = encoder._load()
+            store = QdrantStore(s.qdrant_collection, model.get_sentence_embedding_dimension(), url=s.qdrant_url, api_key=s.qdrant_api_key)
+    if s.enable_reranker:
+        if not s.reranker_model:
+            raise RuntimeError("ENABLE_RERANKER is true but RERANKER_MODEL is empty.")
+        from ..rag.retrievers import CrossEncoderReranker
+        reranker = CrossEncoderReranker(s.reranker_model)
     st = AppState(settings=s, raw_dir=s.data_path / "raw", processed_dir=s.data_path / "processed",
                   reports_dir=PROJECT_ROOT / "reports",
-                  pipeline=RAGPipeline(abstain_threshold=s.abstain_threshold))
+                  pipeline=RAGPipeline(abstain_threshold=s.abstain_threshold, encoder=encoder, store=store, reranker=reranker),
+                  qdrant_enabled=store is not None)
     enc_dir = s.models_path / "intent_encoder"
     if (enc_dir / "finetune_meta.json").exists():
         try:
@@ -73,9 +96,21 @@ def default_state() -> AppState:
             st.intent_model = TfidfIntentClassifier.load(s.models_path / "intent_tfidf.joblib")
         except ModelNotTrainedError:
             log.warning("Intent model not found; /nlp/classify-intent returns 503 until trained")
-    chunks = st.processed_dir / "chunks.jsonl"
-    if chunks.exists():
-        st.pipeline.load_chunks(chunks)
+    if s.database_url:
+        from ..data.postgres import load_chunks
+        try:
+            st.pipeline.chunks = load_chunks(s.database_url)
+            st.pipeline.build_index()
+            st.database_connected = True
+            st.index_source = "postgresql"
+            log.info("Loaded %d visible passages from PostgreSQL", len(st.pipeline.chunks))
+        except Exception:
+            log.exception("PostgreSQL passage load failed; refusing to load a second source of truth")
+    else:
+        chunks = st.processed_dir / "chunks.jsonl"
+        if chunks.exists():
+            st.pipeline.load_chunks(chunks)
+            st.index_source = "legacy_jsonl"
     return st
 
 
@@ -90,6 +125,8 @@ def create_app(state: AppState | None = None) -> FastAPI:
                   description="Research prototype. Legal INFORMATION only, not legal advice.")
     st = state or default_state()
     app.state.st = st
+    app.add_middleware(CORSMiddleware, allow_origins=[x.strip() for x in st.settings.cors_origins.split(",") if x.strip()],
+                       allow_credentials=True, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
 
     def rag_on(req: Optional[bool]) -> bool:
         return st.settings.enable_rag if req is None else req
@@ -109,16 +146,22 @@ def create_app(state: AppState | None = None) -> FastAPI:
         except PrivacyError as e:
             raise HTTPException(422, str(e))
         except GeminiError as e:
-            log.error("Gemini failed, falling back to extractive: %s", e)
-            return st.pipeline.answer(query, k=k, method=method)
+            # Do not present an extractive answer as if the requested Gemini generation succeeded.
+            log.error("Gemini generation failed: %s", e)
+            raise HTTPException(502, "Gemini generation failed; no generated answer was returned") from e
+        except RetrievalError as e:
+            raise HTTPException(503, str(e)) from e
 
+    @app.get("/api/v1/health", response_model=HealthResponse)
     @app.get("/health", response_model=HealthResponse)
     def health():
         s = st.settings
         return HealthResponse(status="ok", rag_enabled=s.enable_rag, gemini_enabled=s.enable_gemini,
                               gemini_configured=s.gemini_available, index_chunks=len(st.pipeline.chunks),
                               intent_model_loaded=st.intent_model is not None,
-                              intent_model_name=getattr(st.intent_model, "name", None))
+                              intent_model_name=getattr(st.intent_model, "name", None), index_source=st.index_source,
+                              database_connected=st.database_connected, embedding_enabled=st.pipeline.dense is not None,
+                              reranker_enabled=st.pipeline.reranker is not None, qdrant_enabled=st.qdrant_enabled)
 
     @app.get("/reports")
     def reports():
@@ -136,11 +179,52 @@ def create_app(state: AppState | None = None) -> FastAPI:
         out["leakage_report"] = leak.read_text(encoding="utf-8") if leak.exists() else None
         return out
 
+    @app.get("/api/v1/health/database")
+    def database_health():
+        if not st.settings.database_url:
+            raise HTTPException(503, "DATABASE_URL is not configured")
+        try:
+            from ..data.postgres import load_chunks
+            count = len(load_chunks(st.settings.database_url))
+            return {"status": "ok", "source": "postgresql", "visible_passages": count}
+        except Exception as e:
+            raise HTTPException(503, f"PostgreSQL unavailable: {type(e).__name__}") from e
+
+    @app.get("/api/v1/health/vector-db")
+    def vector_health():
+        if not st.qdrant_enabled or st.pipeline.dense is None:
+            raise HTTPException(503, "Dense/Qdrant indexing is not enabled")
+        return {"status": "ok", "collection": st.settings.qdrant_collection, "vectors": len(st.pipeline.dense.store)}
+
+    @app.get("/api/v1/health/llm")
+    def llm_health():
+        return {"status": "configured" if st.settings.gemini_available else "unconfigured",
+                "provider": "gemini", "model": st.settings.gemini_model,
+                "configured": st.settings.gemini_available}
+
+    @app.post("/api/v1/index/rebuild")
+    def rebuild_index():
+        if not st.settings.database_url:
+            raise HTTPException(503, "DATABASE_URL is not configured")
+        try:
+            from ..data.postgres import load_chunks
+            st.pipeline.chunks = load_chunks(st.settings.database_url)
+            st.pipeline.build_index()
+            st.database_connected = True
+            st.index_source = "postgresql"
+            return {"status": "ok", "source": st.index_source, "passages": len(st.pipeline.chunks),
+                    "dense": st.pipeline.dense is not None, "reranker": st.pipeline.reranker is not None}
+        except Exception as e:
+            log.exception("Index rebuild failed")
+            raise HTTPException(503, f"Index rebuild failed: {type(e).__name__}") from e
+
+    @app.post("/api/v1/nlp/analyze", response_model=DetectLanguageResponse)
     @app.post("/nlp/detect-language", response_model=DetectLanguageResponse)
     def detect(req: DetectLanguageRequest):
         lang, scores = detect_language(req.text)
         return DetectLanguageResponse(language=lang, scores=scores)
 
+    @app.post("/api/v1/nlp/classify", response_model=ClassifyIntentResponse)
     @app.post("/nlp/classify-intent", response_model=ClassifyIntentResponse)
     def classify(req: ClassifyIntentRequest):
         if st.intent_model is None:
@@ -151,6 +235,7 @@ def create_app(state: AppState | None = None) -> FastAPI:
         return ClassifyIntentResponse(intent=Intent(best), confidence=probs[best], probabilities=probs,
                                       language=detect_language(req.text)[0], model=st.intent_model.name)
 
+    @app.post("/api/v1/rag/query", response_model=RAGQueryResponse)
     @app.post("/rag/query", response_model=RAGQueryResponse)
     def rag_query(req: RAGQueryRequest):
         verdict = check_request(req.query)
@@ -164,6 +249,15 @@ def create_app(state: AppState | None = None) -> FastAPI:
             raise HTTPException(409, "Index is empty. Upload and process documents first.")
         return run_rag(req.query, req.top_k, req.method, req.use_gemini)
 
+    @app.post("/api/v1/retrieval/search", response_model=list[RetrievalHit])
+    def retrieval_search(req: RetrievalRequest):
+        try:
+            return [RetrievalHit(chunk=item.chunk, score=item.score, method=item.method)
+                    for item in st.pipeline.retrieve(req.query, req.top_k, req.method)]
+        except RetrievalError as e:
+            raise HTTPException(503, str(e)) from e
+
+    @app.post("/api/v1/chat", response_model=ChatResponse)
     @app.post("/chat", response_model=ChatResponse)
     def chat(req: ChatRequest):
         lang, _ = detect_language(req.message)

@@ -1,20 +1,23 @@
+# Local Qdrant database and runtime files
+data/qdrant/*
+
+# Generated document chunks
+data/processed/chunks.jsonl
+
+# Environment secrets
 .env
-models/*
-!models/.gitkeep
-mlruns/
-__pycache__/
-*.pyc
-.pytest_cache/
-data/raw/*
-!data/raw/.gitkeep
 .env.*
 !.env.example
+
+# Python
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .mypy_cache/
 .ruff_cache/
-*.py[cod]
+
+# Runtime artifacts
+mlruns/
 *.log
-uploads/
-data/private/
-checkpoints/
-.DS_Store
+data/qdrant/*

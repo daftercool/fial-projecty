@@ -125,10 +125,12 @@ class GeminiService:
             from google.genai import types
         except ImportError as e:  # pragma: no cover
             raise GeminiUnavailableError("pip install google-genai") from e
-        client = genai.Client(api_key=s.gemini_api_key)
+        # Bound the network request so the API does not hang indefinitely on provider/network stalls.
+        client = genai.Client(api_key=s.gemini_api_key, http_options=types.HttpOptions(timeout=45_000))
         resp = client.models.generate_content(
             model=s.gemini_model, contents=prompt,
-            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4))
+            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2,
+                                               max_output_tokens=1024))
         return resp.text or ""
 
     def _call(self, prompt: str) -> str:

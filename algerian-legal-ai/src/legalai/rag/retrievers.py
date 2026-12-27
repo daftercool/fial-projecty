@@ -142,13 +142,24 @@ class QdrantStore:
             self.client.create_collection(collection, vectors_config=VectorParams(size=dim, distance=Distance.COSINE))
 
     def add(self, chunks: Sequence[Chunk], vectors: np.ndarray) -> None:
-        from qdrant_client.models import PointStruct
+        from qdrant_client.models import PointIdsList, PointStruct
         pts = []
         for c, v in zip(chunks, vectors):
             pid = str(uuid.uuid5(uuid.NAMESPACE_URL, c.chunk_id))
             pts.append(PointStruct(id=pid, vector=v.tolist(), payload=c.model_dump(mode="json")))
         if pts:
             self.client.upsert(self.collection, points=pts)
+        # PostgreSQL is authoritative: remove vector points whose passage no longer exists.
+        keep = {point.id for point in pts}
+        stale: list[str | int] = []
+        offset = None
+        while True:
+            page, offset = self.client.scroll(self.collection, limit=256, with_payload=False, offset=offset)
+            stale.extend(point.id for point in page if point.id not in keep)
+            if offset is None:
+                break
+        if stale:
+            self.client.delete(self.collection, points_selector=PointIdsList(points=stale), wait=True)
 
     def query(self, vec: np.ndarray, k: int) -> list[tuple[Chunk, float]]:
         res = self.client.query_points(self.collection, query=vec.tolist(), limit=k, with_payload=True).points

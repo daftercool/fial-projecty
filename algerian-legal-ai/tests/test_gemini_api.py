@@ -166,10 +166,10 @@ def test_gemini_toggle_independent_of_rag(tmp_path, corpus_dir):
     c = client(make_state(tmp_path, corpus_dir, gemini=True, transport=t))
     r = c.post("/rag/query", json=q).json()
     assert r["generator"] == "gemini" and "Quatre heures" in r["answer"] and "SYNTHETIC" in r["answer"]
-    # Gemini failure -> graceful extractive fallback
+    # Gemini failure is explicit; do not disguise extractive output as successful generation.
     c = client(make_state(tmp_path, corpus_dir, transport=Scripted(*[RuntimeError("down")] * 3)))
-    r = c.post("/rag/query", json={**q, "use_gemini": True}).json()
-    assert r["generator"] == "extractive" and not r["abstained"]
+    r = c.post("/rag/query", json={**q, "use_gemini": True})
+    assert r.status_code == 502 and "Gemini generation failed" in r.json()["detail"]
 
 
 def test_gemini_never_receives_pii(tmp_path, corpus_dir):

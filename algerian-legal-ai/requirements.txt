@@ -12,6 +12,5 @@ fastapi>=0.110
 uvicorn>=0.27
 python-multipart>=0.0.9
 httpx>=0.27
+psycopg[binary]>=3.2
 pytest>=8
-
-# Optional extras: see requirements-optional.txt
