@@ -1,0 +1,178 @@
+{
+  "status": "MEASURED",
+  "mode": "lora",
+  "model_name": "FacebookAI/xlm-roberta-base",
+  "device": "cpu",
+  "labels": [
+    "complaint",
+    "document_request",
+    "legal_question",
+    "out_of_scope",
+    "procedure_info",
+    "small_talk"
+  ],
+  "n_train": 135,
+  "n_val": 30,
+  "n_test": 30,
+  "trainable_params": 890118,
+  "total_params": 278938380,
+  "trainable_pct": 0.319,
+  "train_time_s": 8.26,
+  "peak_memory_mb": 2186.0,
+  "peak_memory_kind": "cpu_process_rss",
+  "checkpoint_size_mb": 3.57,
+  "best_epoch": 1,
+  "learning_rate": 0.0003,
+  "epochs": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8566,
+      "val_macro_f1": 0.0476
+    }
+  ],
+  "test": {
+    "accuracy": 0.16666666666666666,
+    "macro_precision": 0.027777777777777776,
+    "macro_recall": 0.16666666666666666,
+    "macro_f1": 0.047619047619047616,
+    "n": 30,
+    "per_class": {
+      "complaint": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      "document_request": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      "legal_question": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1": 0.2857142857142857,
+        "support": 5
+      },
+      "out_of_scope": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      "procedure_info": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      "small_talk": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      }
+    }
+  },
+  "by_language": {
+    "ar": {
+      "n": 6,
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "low_sample_warning": false
+    },
+    "arabizi": {
+      "n": 6,
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "low_sample_warning": false
+    },
+    "darja": {
+      "n": 6,
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "low_sample_warning": false
+    },
+    "en": {
+      "n": 6,
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "low_sample_warning": false
+    },
+    "fr": {
+      "n": 6,
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "low_sample_warning": false
+    }
+  },
+  "confusion": {
+    "labels": [
+      "complaint",
+      "document_request",
+      "legal_question",
+      "out_of_scope",
+      "procedure_info",
+      "small_talk"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "latency": {
+    "mean_ms": 41.92805000008472,
+    "p50_ms": 40.942099999938364,
+    "p95_ms": 49.154145000420606,
+    "n": 30
+  },
+  "seed": 42
+}

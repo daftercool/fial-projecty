@@ -1,0 +1,415 @@
+id,text,label,language,mix,synthetic,notes,doc_group
+cs-00,واش الcontrat الشفوي يلزم قانونيا؟,legal_question,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-01,شنو هي la peine تاع الشيك بلا رصيد؟,legal_question,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-02,wach le contrat verbal yelzem 9anoniyan?,legal_question,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-03,ما هي الـ penalty عند إصدار شيك بدون رصيد؟,legal_question,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-04,نحب modèle تاع contrat de bail من فضلك,document_request,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-05,n7eb un modèle ta3 procuration generale,document_request,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-06,أريد template لعقد عمل محدد المدة,document_request,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-07,ديرلي une demande باش نخرج l'acte de naissance,document_request,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-08,كيفاش نسجل une SARL في l'Algérie؟,procedure_info,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-09,"kifach nkhrej passeport, chno houwa les documents requis?",procedure_info,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-10,ما هي steps تسجيل company في الجزائر؟,procedure_info,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-11,وين نقدم le dossier تاع tribunal administratif؟,procedure_info,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-12,نحب نشكي بـ mon employeur، ما خلصنيش depuis 3 شهور,complaint,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-13,"n7eb nechki b mon voisin, bezzaf bruit bel lil",complaint,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-14,أريد تقديم complaint ضد بائع عبر الإنترنت لأنه scam,complaint,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-15,l'administration رفضت طلبي sans raison ونحب نتظلم,complaint,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-16,"salam, واش راك، ça va؟",small_talk,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-17,"saha barka, merci bezzaf pour l'aide",small_talk,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-18,"شكرا جزيلا, thank you so much",small_talk,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-19,bonne journée و نشوفك مبعد,small_talk,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-20,كيفاش نحضر le couscous traditionnel؟,out_of_scope,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-21,chkoun reb7 le match hier soir?,out_of_scope,mixed,arabizi-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-22,ما هي best سيارة اقتصادية حاليا؟,out_of_scope,mixed,ar-en,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+cs-23,شنو الطقس demain في الجزائر؟,out_of_scope,mixed,darja-fr,True,"SYNTHETIC hand-written code-switched example; evaluation only, never used for training",
+syn-000-ar,ما هي مدة التقادم في الدعاوى المدنية؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-darja,واش هي مدة التقادم في القضايا المدنية؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-arabizi,wach hiya moudet ettakadom fel 9adaya el madaniya?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-fr,Quel est le délai de prescription pour une action civile ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-en,What is the limitation period for a civil lawsuit?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-001-ar,هل يحق للمؤجر طرد المستأجر دون إنذار؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-darja,واش يقدر صاحب الدار يخرج الكرايو بلا ما يعلمو؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-arabizi,wach yeqder sahib eddar ykhrej el kirayo bla ma y3alemou?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-fr,Le bailleur peut-il expulser le locataire sans préavis ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-en,Can a landlord evict a tenant without notice?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-002-ar,ما هي حقوق العامل عند الفصل التعسفي؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-darja,شنو هي حقوق الخدام كي يطردوه بلا سبب؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-arabizi,chno hiya 7okouk el khedam ki yetrdouh bla sabab?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-fr,Quels sont les droits d'un salarié en cas de licenciement abusif ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-en,What are an employee's rights in case of unfair dismissal?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-003-ar,هل العقد الشفوي ملزم قانونا؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-darja,واش العقد بالهدرة يلزم قانونيا؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-arabizi,wach el 3a9d bel hadra yelzem qanouniyan?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-fr,Un contrat verbal est-il juridiquement contraignant ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-en,Is a verbal contract legally binding?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-004-ar,من هو الوريث الشرعي حسب قانون الأسرة؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-darja,شكون يورث حسب قانون العائلة؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-arabizi,chkoun yewreth 7asab 9anoun el 3a2ila?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-fr,Qui sont les héritiers légaux selon le code de la famille ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-en,Who are the legal heirs under the family code?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-005-ar,ما عقوبة إصدار شيك بدون رصيد؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-darja,شنو هي العقوبة تاع الشيك بلا رصيد؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-arabizi,chno hiya el 3o9oba ta3 chek bla rassid?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-fr,Quelle est la sanction pour un chèque sans provision ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-en,What is the penalty for issuing a bounced cheque?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-006-ar,هل يجوز الحجز على الراتب الشهري؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-darja,واش يقدرو يحجزو على الراتب الشهري؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-arabizi,wach yeqdrou ye7jezou 3la er-ratib echahri?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-fr,Peut-on saisir le salaire mensuel d'un débiteur ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-en,Can a monthly salary be garnished by creditors?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-007-ar,أريد نموذج عقد إيجار سكني.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-darja,نحب نموذج تاع عقد كراء.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-arabizi,n7eb modèle ta3 3a9d kiraa.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-fr,Je voudrais un modèle de contrat de bail d'habitation.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-en,I need a template for a residential lease agreement.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-008-ar,اكتب لي طلبا لاستخراج شهادة الميلاد.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-darja,ديرلي طلب باش نخرج شهادة الميلاد.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-arabizi,dirli talab bach nkhrej chahadat el milad.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-fr,Rédigez-moi une demande d'extrait d'acte de naissance.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-en,Draft me a request for a birth certificate.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-009-ar,أحتاج صيغة وكالة عامة.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-darja,نحتاج صيغة تاع وكالة عامة.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-arabizi,na7tej siyagha ta3 wakala 3ama.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-fr,J'ai besoin d'un modèle de procuration générale.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-en,I need a general power of attorney template.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-010-ar,حرر لي رسالة إعذار إلى مقاول متأخر.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-darja,كتبلي رسالة إعذار لمقاول تأخر في الخدمة.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-arabizi,uktebli resala i3dhar l moqawil ta2khar fel khedma.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-fr,Rédigez une mise en demeure pour un entrepreneur en retard.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-en,Write a formal notice letter to a contractor who is behind schedule.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-011-ar,هل يمكنك إعداد عقد عمل محدد المدة؟,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-darja,تقدر دير عقد خدمة محدد المدة؟,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-arabizi,teqder dir 3a9d khedma mouhaddad el moudda?,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-fr,Pouvez-vous préparer un contrat de travail à durée déterminée ?,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-en,Can you prepare a fixed-term employment contract?,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-012-ar,أريد استمارة طلب تسجيل علامة تجارية.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-darja,نحب الاستمارة تاع تسجيل علامة تجارية.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-arabizi,n7eb el istimara ta3 tasjil 3alama tijariya.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-fr,Je souhaite le formulaire de dépôt de marque commerciale.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-en,I want the application form for registering a trademark.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-013-ar,زودني بنموذج تنازل عن حق.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-darja,عطيني نموذج تاع تنازل على حق.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-arabizi,3tini namouzaj ta3 tanazol 3la 7a99.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-fr,Donnez-moi un modèle d'acte de renonciation à un droit.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-en,Give me a template for a waiver of rights.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-014-ar,ما هي خطوات تسجيل شركة ذات مسؤولية محدودة؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-darja,كيفاش نسجل شركة ذات مسؤولية محدودة؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-arabizi,kifach nsajel charika dhat mas2ouliya mahdouda?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-fr,Quelles sont les étapes pour créer une SARL ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-en,What are the steps to register a limited liability company?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-015-ar,كيف أرفع دعوى أمام المحكمة الإدارية؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-darja,كيفاش نرفد دعوى قدام المحكمة الإدارية؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-arabizi,kifach nerfed da3wa 9odam el mahkama el idariya?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-fr,Comment déposer un recours devant le tribunal administratif ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-en,How do I file a case before the administrative court?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-016-ar,ما هي الوثائق المطلوبة لاستخراج جواز السفر؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-darja,شنو هي الوراق لي نحتاجهم باش نخرج جواز السفر؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-arabizi,chno hiya el wra9 li na7tajhoum bach nkhrej passeport?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-fr,Quels documents faut-il pour obtenir un passeport ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-en,Which documents are required to get a passport?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-017-ar,كيف أطلب الطلاق بالتراضي؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-darja,كيفاش نطلب الطلاق بالتراضي؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-arabizi,kifach net lab et-talaq bettaradi?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-fr,Comment demander un divorce par consentement mutuel ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-en,How do I request a divorce by mutual consent?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-018-ar,ما هي إجراءات الطعن في حكم ابتدائي؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-darja,شنو هي الإجراءات باش نطعن في حكم ابتدائي؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-arabizi,chno hiya el ijra2at bach nat3an fi 7okm ibtida2i?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-fr,Quelle est la procédure pour faire appel d'un jugement de première instance ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-en,What is the procedure to appeal a first-instance judgment?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-019-ar,أين أقوم بتصديق عقد بيع عقار؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-darja,وين نصدق عقد بيع تاع دار؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-arabizi,win nsaddeq 3a9d bay3 ta3 dar?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-fr,Où faire authentifier un acte de vente immobilière ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-en,Where do I get a property sale deed notarized?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-020-ar,كم يستغرق تسجيل الملكية العقارية؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-darja,قداه يدوم تسجيل الملكية العقارية؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-arabizi,9adach yedoum tasjil el milkiya el 3a9ariya?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-fr,Combien de temps dure l'enregistrement d'un titre foncier ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-en,How long does property title registration take?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-021-ar,أريد تقديم شكوى ضد جاري بسبب الضوضاء.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-darja,نحب نشكي بجاري بسبب الصداع والضوضاء.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-arabizi,n7eb nechki b jari bsabab eddaw9a.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-fr,Je veux porter plainte contre mon voisin pour nuisances sonores.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-en,I want to file a complaint against my neighbor for noise.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-022-ar,تم احتجاز مبلغ ضماني ولم يُرجع إلي.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-darja,حبسولي الضمان تاعي وما رجعوهش.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-arabizi,7absouli eddamane ta3i w ma rajj3ouhch.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-fr,"On a retenu ma caution et elle ne m'a pas été restituée, je me plains.",complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-en,"My deposit was withheld and never returned, and I want to complain.",complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-023-ar,الإدارة رفضت طلبي دون تعليل وأريد التظلم.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-darja,الإدارة رفضت طلبي بلا سبب ونحب نتظلم.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-arabizi,el idara rfadet talabi bla sabab w n7eb netdhallam.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-fr,L'administration a refusé ma demande sans motif et je veux contester.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-en,The administration refused my request without reason and I want to appeal.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-024-ar,صاحب العمل لم يدفع أجري منذ ثلاثة أشهر.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-darja,صاحب الخدمة ما خلصنيش من 3 شهور.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-arabizi,sa7ib el khedma ma khallesnich men 3 chhour.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-fr,"Mon employeur ne m'a pas payé depuis trois mois, je veux déposer plainte.",complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-en,My employer hasn't paid me for three months and I want to report it.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-025-ar,تعرضت للاحتيال من طرف بائع عبر الإنترنت.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-darja,تعرضت للنصب من بائع على الأنترنت.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-arabizi,t3arradt lennasb men bayi3 3la lenternet.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-fr,J'ai été victime d'une arnaque par un vendeur en ligne et je porte plainte.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-en,I was scammed by an online seller and want to file a complaint.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-026-ar,اشتكي من تأخر المحكمة في تحديد جلسة قضيتي.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-darja,نشكي بلي المحكمة تأخرت في تحديد جلسة تاع قضيتي.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-arabizi,nechki bli el mahkama ta2khret fi ta7did jalsa ta3 9adiyti.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-fr,Je me plains du retard du tribunal à fixer l'audience de mon affaire.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-en,I'm complaining about the court's delay in scheduling my hearing.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-027-ar,مرحبا، كيف حالك اليوم؟,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-darja,السلام عليكم، واش راك اليوم؟,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-arabizi,"salam, wach rak lyoum?",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-fr,"Bonjour, comment allez-vous aujourd'hui ?",small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-en,"Hello, how are you today?",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-028-ar,شكرا جزيلا على مساعدتك.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-darja,بصح شكرا على المساعدة.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-arabizi,saha barka 3la el mousa3ada.,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-fr,Merci beaucoup pour votre aide.,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-en,Thank you so much for your help.,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-029-ar,من أنت وماذا تستطيع أن تفعل؟,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-darja,شكون نتا وواش تقدر دير؟,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-arabizi,chkoun nta w wach teqder dir?,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-fr,Qui êtes-vous et que pouvez-vous faire ?,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-en,Who are you and what can you do?,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-030-ar,صباح الخير، أتمنى لك يوما سعيدا.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-darja,صباح الخير، نتمنالك نهار مليح.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-arabizi,"sba7 elkhir, netmenalek nhar mli7.",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-fr,Bonne journée à vous !,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-en,"Good morning, have a great day!",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-031-ar,مع السلامة، إلى اللقاء.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-darja,بصحتك، نشوفك مبعد.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-arabizi,"bessa7a, nchoufek mba3d.",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-fr,"Au revoir, à bientôt.",small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-en,"Goodbye, see you later.",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-032-ar,أنت مفيد جدا اليوم.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-darja,نتا مليح بزاف اليوم.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-arabizi,nta mli7 bezzaf lyoum.,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-fr,Vous êtes très utile aujourd'hui.,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-en,You are very helpful today.,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-033-ar,ما هي وصفة الكسكسي التقليدي؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-darja,كيفاش نحضر الكسكسي؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-arabizi,kifach n7adher el keskes?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-fr,Quelle est la recette du couscous traditionnel ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-en,What is the recipe for traditional couscous?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-034-ar,من فاز بكأس إفريقيا الأخيرة؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-darja,شكون ربح كأس إفريقيا الأخيرة؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-arabizi,chkoun reb7 coupe d'Afrique el akhira?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-fr,Qui a gagné la dernière Coupe d'Afrique ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-en,Who won the last Africa Cup of Nations?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-035-ar,كيف أتعلم البرمجة بلغة بايثون؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-darja,كيفاش نتعلم البرمجة بالبايثون؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-arabizi,kifach net3alem el programmation bel python?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-fr,Comment apprendre la programmation en Python ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-en,How do I learn Python programming?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-036-ar,كيف سيكون الطقس غدا؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-darja,كيفاش يكون الجو غدوة؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-arabizi,kifach ykoun eljaw ghodwa?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-fr,Quel temps fera-t-il demain ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-en,What will the weather be like tomorrow?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-037-ar,اقترح علي فيلما جيدا لهذا المساء.,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-darja,قترحلي فيلم مليح لهذا العشية.,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-arabizi,9tarahli film mli7 lhad el 3chiya.,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-fr,Suggère-moi un bon film pour ce soir.,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-en,Suggest a good movie for tonight.,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-038-ar,ما هو أفضل هاتف ذكي حاليا؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-darja,شنو هو احسن تيليفون دوك؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-arabizi,chno houwa a7sen téléphone douk?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-fr,Quel est le meilleur smartphone actuellement ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-en,What is the best smartphone right now?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-025-ar,تعرضت للاحتيال من طرف بائع عبر الإنترنت.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-darja,تعرضت للنصب من بائع على الأنترنت.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-arabizi,t3arradt lennasb men bayi3 3la lenternet.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-fr,J'ai été victime d'une arnaque par un vendeur en ligne et je porte plainte.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-025-en,I was scammed by an online seller and want to file a complaint.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-025
+syn-012-ar,أريد استمارة طلب تسجيل علامة تجارية.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-darja,نحب الاستمارة تاع تسجيل علامة تجارية.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-arabizi,n7eb el istimara ta3 tasjil 3alama tijariya.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-fr,Je souhaite le formulaire de dépôt de marque commerciale.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-012-en,I want the application form for registering a trademark.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-012
+syn-004-ar,من هو الوريث الشرعي حسب قانون الأسرة؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-darja,شكون يورث حسب قانون العائلة؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-arabizi,chkoun yewreth 7asab 9anoun el 3a2ila?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-fr,Qui sont les héritiers légaux selon le code de la famille ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-004-en,Who are the legal heirs under the family code?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-004
+syn-037-ar,اقترح علي فيلما جيدا لهذا المساء.,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-darja,قترحلي فيلم مليح لهذا العشية.,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-arabizi,9tarahli film mli7 lhad el 3chiya.,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-fr,Suggère-moi un bon film pour ce soir.,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-037-en,Suggest a good movie for tonight.,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-037
+syn-020-ar,كم يستغرق تسجيل الملكية العقارية؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-darja,قداه يدوم تسجيل الملكية العقارية؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-arabizi,9adach yedoum tasjil el milkiya el 3a9ariya?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-fr,Combien de temps dure l'enregistrement d'un titre foncier ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-020-en,How long does property title registration take?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-020
+syn-028-ar,شكرا جزيلا على مساعدتك.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-darja,بصح شكرا على المساعدة.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-arabizi,saha barka 3la el mousa3ada.,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-fr,Merci beaucoup pour votre aide.,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-028-en,Thank you so much for your help.,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-028
+syn-024-ar,صاحب العمل لم يدفع أجري منذ ثلاثة أشهر.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-darja,صاحب الخدمة ما خلصنيش من 3 شهور.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-arabizi,sa7ib el khedma ma khallesnich men 3 chhour.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-fr,"Mon employeur ne m'a pas payé depuis trois mois, je veux déposer plainte.",complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-024-en,My employer hasn't paid me for three months and I want to report it.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-024
+syn-026-ar,اشتكي من تأخر المحكمة في تحديد جلسة قضيتي.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-darja,نشكي بلي المحكمة تأخرت في تحديد جلسة تاع قضيتي.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-arabizi,nechki bli el mahkama ta2khret fi ta7did jalsa ta3 9adiyti.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-fr,Je me plains du retard du tribunal à fixer l'audience de mon affaire.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-026-en,I'm complaining about the court's delay in scheduling my hearing.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-026
+syn-022-ar,تم احتجاز مبلغ ضماني ولم يُرجع إلي.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-darja,حبسولي الضمان تاعي وما رجعوهش.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-arabizi,7absouli eddamane ta3i w ma rajj3ouhch.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-fr,"On a retenu ma caution et elle ne m'a pas été restituée, je me plains.",complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-022-en,"My deposit was withheld and never returned, and I want to complain.",complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-022
+syn-021-ar,أريد تقديم شكوى ضد جاري بسبب الضوضاء.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-darja,نحب نشكي بجاري بسبب الصداع والضوضاء.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-arabizi,n7eb nechki b jari bsabab eddaw9a.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-fr,Je veux porter plainte contre mon voisin pour nuisances sonores.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-021-en,I want to file a complaint against my neighbor for noise.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-021
+syn-011-ar,هل يمكنك إعداد عقد عمل محدد المدة؟,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-darja,تقدر دير عقد خدمة محدد المدة؟,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-arabizi,teqder dir 3a9d khedma mouhaddad el moudda?,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-fr,Pouvez-vous préparer un contrat de travail à durée déterminée ?,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-011-en,Can you prepare a fixed-term employment contract?,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-011
+syn-008-ar,اكتب لي طلبا لاستخراج شهادة الميلاد.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-darja,ديرلي طلب باش نخرج شهادة الميلاد.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-arabizi,dirli talab bach nkhrej chahadat el milad.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-fr,Rédigez-moi une demande d'extrait d'acte de naissance.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-008-en,Draft me a request for a birth certificate.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-008
+syn-007-ar,أريد نموذج عقد إيجار سكني.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-darja,نحب نموذج تاع عقد كراء.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-arabizi,n7eb modèle ta3 3a9d kiraa.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-fr,Je voudrais un modèle de contrat de bail d'habitation.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-007-en,I need a template for a residential lease agreement.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-007
+syn-013-ar,زودني بنموذج تنازل عن حق.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-darja,عطيني نموذج تاع تنازل على حق.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-arabizi,3tini namouzaj ta3 tanazol 3la 7a99.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-fr,Donnez-moi un modèle d'acte de renonciation à un droit.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-013-en,Give me a template for a waiver of rights.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-013
+syn-009-ar,أحتاج صيغة وكالة عامة.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-darja,نحتاج صيغة تاع وكالة عامة.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-arabizi,na7tej siyagha ta3 wakala 3ama.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-fr,J'ai besoin d'un modèle de procuration générale.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-009-en,I need a general power of attorney template.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-009
+syn-001-ar,هل يحق للمؤجر طرد المستأجر دون إنذار؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-darja,واش يقدر صاحب الدار يخرج الكرايو بلا ما يعلمو؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-arabizi,wach yeqder sahib eddar ykhrej el kirayo bla ma y3alemou?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-fr,Le bailleur peut-il expulser le locataire sans préavis ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-001-en,Can a landlord evict a tenant without notice?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-001
+syn-006-ar,هل يجوز الحجز على الراتب الشهري؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-darja,واش يقدرو يحجزو على الراتب الشهري؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-arabizi,wach yeqdrou ye7jezou 3la er-ratib echahri?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-fr,Peut-on saisir le salaire mensuel d'un débiteur ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-006-en,Can a monthly salary be garnished by creditors?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-006
+syn-002-ar,ما هي حقوق العامل عند الفصل التعسفي؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-darja,شنو هي حقوق الخدام كي يطردوه بلا سبب؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-arabizi,chno hiya 7okouk el khedam ki yetrdouh bla sabab?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-fr,Quels sont les droits d'un salarié en cas de licenciement abusif ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-002-en,What are an employee's rights in case of unfair dismissal?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-002
+syn-003-ar,هل العقد الشفوي ملزم قانونا؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-darja,واش العقد بالهدرة يلزم قانونيا؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-arabizi,wach el 3a9d bel hadra yelzem qanouniyan?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-fr,Un contrat verbal est-il juridiquement contraignant ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-003-en,Is a verbal contract legally binding?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-003
+syn-000-ar,ما هي مدة التقادم في الدعاوى المدنية؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-darja,واش هي مدة التقادم في القضايا المدنية؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-arabizi,wach hiya moudet ettakadom fel 9adaya el madaniya?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-fr,Quel est le délai de prescription pour une action civile ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-000-en,What is the limitation period for a civil lawsuit?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-000
+syn-038-ar,ما هو أفضل هاتف ذكي حاليا؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-darja,شنو هو احسن تيليفون دوك؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-arabizi,chno houwa a7sen téléphone douk?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-fr,Quel est le meilleur smartphone actuellement ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-038-en,What is the best smartphone right now?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-038
+syn-033-ar,ما هي وصفة الكسكسي التقليدي؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-darja,كيفاش نحضر الكسكسي؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-arabizi,kifach n7adher el keskes?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-fr,Quelle est la recette du couscous traditionnel ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-033-en,What is the recipe for traditional couscous?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-033
+syn-035-ar,كيف أتعلم البرمجة بلغة بايثون؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-darja,كيفاش نتعلم البرمجة بالبايثون؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-arabizi,kifach net3alem el programmation bel python?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-fr,Comment apprendre la programmation en Python ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-035-en,How do I learn Python programming?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-035
+syn-034-ar,من فاز بكأس إفريقيا الأخيرة؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-darja,شكون ربح كأس إفريقيا الأخيرة؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-arabizi,chkoun reb7 coupe d'Afrique el akhira?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-fr,Qui a gagné la dernière Coupe d'Afrique ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-034-en,Who won the last Africa Cup of Nations?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-034
+syn-016-ar,ما هي الوثائق المطلوبة لاستخراج جواز السفر؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-darja,شنو هي الوراق لي نحتاجهم باش نخرج جواز السفر؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-arabizi,chno hiya el wra9 li na7tajhoum bach nkhrej passeport?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-fr,Quels documents faut-il pour obtenir un passeport ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-016-en,Which documents are required to get a passport?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-016
+syn-019-ar,أين أقوم بتصديق عقد بيع عقار؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-darja,وين نصدق عقد بيع تاع دار؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-arabizi,win nsaddeq 3a9d bay3 ta3 dar?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-fr,Où faire authentifier un acte de vente immobilière ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-019-en,Where do I get a property sale deed notarized?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-019
+syn-017-ar,كيف أطلب الطلاق بالتراضي؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-darja,كيفاش نطلب الطلاق بالتراضي؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-arabizi,kifach net lab et-talaq bettaradi?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-fr,Comment demander un divorce par consentement mutuel ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-017-en,How do I request a divorce by mutual consent?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-017
+syn-014-ar,ما هي خطوات تسجيل شركة ذات مسؤولية محدودة؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-darja,كيفاش نسجل شركة ذات مسؤولية محدودة؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-arabizi,kifach nsajel charika dhat mas2ouliya mahdouda?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-fr,Quelles sont les étapes pour créer une SARL ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-014-en,What are the steps to register a limited liability company?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-014
+syn-018-ar,ما هي إجراءات الطعن في حكم ابتدائي؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-darja,شنو هي الإجراءات باش نطعن في حكم ابتدائي؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-arabizi,chno hiya el ijra2at bach nat3an fi 7okm ibtida2i?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-fr,Quelle est la procédure pour faire appel d'un jugement de première instance ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-018-en,What is the procedure to appeal a first-instance judgment?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-018
+syn-029-ar,من أنت وماذا تستطيع أن تفعل؟,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-darja,شكون نتا وواش تقدر دير؟,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-arabizi,chkoun nta w wach teqder dir?,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-fr,Qui êtes-vous et que pouvez-vous faire ?,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-029-en,Who are you and what can you do?,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-029
+syn-032-ar,أنت مفيد جدا اليوم.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-darja,نتا مليح بزاف اليوم.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-arabizi,nta mli7 bezzaf lyoum.,small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-fr,Vous êtes très utile aujourd'hui.,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-032-en,You are very helpful today.,small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-032
+syn-030-ar,صباح الخير، أتمنى لك يوما سعيدا.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-darja,صباح الخير، نتمنالك نهار مليح.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-arabizi,"sba7 elkhir, netmenalek nhar mli7.",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-fr,Bonne journée à vous !,small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-030-en,"Good morning, have a great day!",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-030
+syn-031-ar,مع السلامة، إلى اللقاء.,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-darja,بصحتك، نشوفك مبعد.,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-arabizi,"bessa7a, nchoufek mba3d.",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-fr,"Au revoir, à bientôt.",small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-031-en,"Goodbye, see you later.",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-031
+syn-023-ar,الإدارة رفضت طلبي دون تعليل وأريد التظلم.,complaint,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-darja,الإدارة رفضت طلبي بلا سبب ونحب نتظلم.,complaint,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-arabizi,el idara rfadet talabi bla sabab w n7eb netdhallam.,complaint,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-fr,L'administration a refusé ma demande sans motif et je veux contester.,complaint,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-023-en,The administration refused my request without reason and I want to appeal.,complaint,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-023
+syn-010-ar,حرر لي رسالة إعذار إلى مقاول متأخر.,document_request,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-darja,كتبلي رسالة إعذار لمقاول تأخر في الخدمة.,document_request,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-arabizi,uktebli resala i3dhar l moqawil ta2khar fel khedma.,document_request,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-fr,Rédigez une mise en demeure pour un entrepreneur en retard.,document_request,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-010-en,Write a formal notice letter to a contractor who is behind schedule.,document_request,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-010
+syn-005-ar,ما عقوبة إصدار شيك بدون رصيد؟,legal_question,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-darja,شنو هي العقوبة تاع الشيك بلا رصيد؟,legal_question,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-arabizi,chno hiya el 3o9oba ta3 chek bla rassid?,legal_question,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-fr,Quelle est la sanction pour un chèque sans provision ?,legal_question,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-005-en,What is the penalty for issuing a bounced cheque?,legal_question,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-005
+syn-036-ar,كيف سيكون الطقس غدا؟,out_of_scope,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-darja,كيفاش يكون الجو غدوة؟,out_of_scope,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-arabizi,kifach ykoun eljaw ghodwa?,out_of_scope,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-fr,Quel temps fera-t-il demain ?,out_of_scope,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-036-en,What will the weather be like tomorrow?,out_of_scope,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-036
+syn-015-ar,كيف أرفع دعوى أمام المحكمة الإدارية؟,procedure_info,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-darja,كيفاش نرفد دعوى قدام المحكمة الإدارية؟,procedure_info,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-arabizi,kifach nerfed da3wa 9odam el mahkama el idariya?,procedure_info,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-fr,Comment déposer un recours devant le tribunal administratif ?,procedure_info,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-015-en,How do I file a case before the administrative court?,procedure_info,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-015
+syn-027-ar,مرحبا، كيف حالك اليوم؟,small_talk,ar,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-darja,السلام عليكم، واش راك اليوم؟,small_talk,darja,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-arabizi,"salam, wach rak lyoum?",small_talk,arabizi,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-fr,"Bonjour, comment allez-vous aujourd'hui ?",small_talk,fr,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
+syn-027-en,"Hello, how are you today?",small_talk,en,,True,SYNTHETIC hand-written example; not real user data; not legal content,fam-027
