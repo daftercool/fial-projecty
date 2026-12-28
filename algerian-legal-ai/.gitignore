@@ -21,3 +21,11 @@ __pycache__/
 mlruns/
 *.log
 data/qdrant/*
+
+# Large local model weights
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+

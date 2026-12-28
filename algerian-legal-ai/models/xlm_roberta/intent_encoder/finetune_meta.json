@@ -1,0 +1,13 @@
+{
+  "base_model": "FacebookAI/xlm-roberta-base",
+  "mode": "lora",
+  "labels": [
+    "complaint",
+    "document_request",
+    "legal_question",
+    "out_of_scope",
+    "procedure_info",
+    "small_talk"
+  ],
+  "max_length": 96
+}
